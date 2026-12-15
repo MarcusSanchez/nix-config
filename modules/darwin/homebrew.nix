@@ -48,8 +48,9 @@
     onActivation = {
       autoUpdate = true;
       # upgrade what brew tracks, but no greedy: self-updating casks
-      # (spotify, zed, zen, toolbox, raycast) own their update channel —
-      # greedy would downgrade any app whose self-updater is ahead of the index
+      # (1password, spotify, zed, zen, toolbox, raycast) own their update
+      # channel — greedy would downgrade any app whose self-updater is
+      # ahead of the index
       upgrade = true;
       cleanup = "zap";
     };
@@ -60,6 +61,11 @@
     ];
 
     casks = [
+      # the app and its CLI as a pair: `op` unlocks through the app's
+      # Touch ID integration (Settings > Developer), which wants the
+      # vendor-signed binary the cask installs
+      "1password"
+      "1password-cli"
       # the desktop app; the CLI is the claude-code package, not a cask
       "claude"
       "ghostty@tip"
