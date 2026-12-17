@@ -48,8 +48,8 @@
     onActivation = {
       autoUpdate = true;
       # upgrade what brew tracks, but no greedy: self-updating casks
-      # (1password, spotify, zed, zen, toolbox, raycast) own their update
-      # channel — greedy would downgrade any app whose self-updater is
+      # (1password, chatgpt, spotify, zed, zen, toolbox, raycast) own their
+      # update channel — greedy would downgrade any app whose self-updater is
       # ahead of the index
       upgrade = true;
       cleanup = "zap";
@@ -66,8 +66,13 @@
       # vendor-signed binary the cask installs
       "1password"
       "1password-cli"
+      # OpenAI's desktop app: Chat, Work and Codex in one — there is no
+      # separate Codex app
+      "chatgpt"
       # the desktop app; the CLI is the claude-code package, not a cask
       "claude"
+      # the Codex CLI — upstream publishes it to Homebrew as a cask
+      "codex"
       "ghostty@tip"
       "google-chrome"
       # per-application key remapping; its config and the launchd agent
