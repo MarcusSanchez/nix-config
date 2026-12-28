@@ -22,7 +22,19 @@
 {
   home.packages = with pkgs; [
     croc
-    flyctl
+    # TestVersionWithoutHostname shells out to sandbox-exec, which the
+    # darwin build sandbox refuses ("sandbox_apply: Operation not
+    # permitted") — so the test fails everywhere it builds, Hydra
+    # included, and the darwin binary is never cached. Skipping that one
+    # test on darwin keeps the rest of the suite.
+    (
+      if pkgs.stdenv.hostPlatform.isDarwin then
+        flyctl.overrideAttrs (old: {
+          checkFlags = (old.checkFlags or [ ]) ++ [ "-skip=^TestVersionWithoutHostname$" ];
+        })
+      else
+        flyctl
+    )
     # sends WoL magic packets; the target PC's BIOS/NIC must have
     # wake-on-LAN enabled or the packet is silently ignored
     wakeonlan
